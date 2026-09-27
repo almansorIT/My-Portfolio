@@ -2,6 +2,7 @@
 
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
+import TissueHero from './TissueHero'
 
 const roles = [
   'Full-Stack Developer',
@@ -71,10 +72,11 @@ export default function Hero() {
       />
 
       <div className="relative z-10 max-w-6xl mx-auto px-6 py-32 w-full">
-        <div className="flex flex-col-reverse md:flex-row items-center justify-between gap-12">
+        {/* Mobile: avatar → text → tissue box. Desktop: text left, avatar + tissue box stacked right */}
+        <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_auto] items-center gap-x-12 gap-y-10">
 
           {/* ── Text content ── */}
-          <div className="flex-1 max-w-2xl">
+          <div className="order-2 md:order-none md:col-start-1 md:row-start-1 md:row-span-2 max-w-2xl">
           {/* Greeting label */}
           <p
             className="text-cyan-400 text-sm font-mono font-medium tracking-widest uppercase mb-6 animate-fade-in-up"
@@ -160,7 +162,7 @@ export default function Hero() {
 
           {/* ── Avatar ── */}
           <div
-            className="flex-shrink-0 flex justify-center md:justify-end animate-fade-in-up"
+            className="order-1 md:order-none md:col-start-2 md:row-start-1 flex justify-center animate-fade-in-up"
             style={{ animationDelay: '0.12s' }}
           >
             <Image
@@ -171,6 +173,14 @@ export default function Hero() {
               priority
               className="rounded-full object-cover w-36 h-36 sm:w-44 sm:h-44 lg:w-52 lg:h-52 shadow-lg shadow-cyan-900/40 border border-slate-700"
             />
+          </div>
+
+          {/* ── Skills tissue box ── */}
+          <div
+            className="order-3 md:order-none md:col-start-2 md:row-start-2 w-64 sm:w-72 lg:w-80 mx-auto animate-fade-in-up"
+            style={{ animationDelay: '0.7s' }}
+          >
+            <TissueHero />
           </div>
 
         </div>

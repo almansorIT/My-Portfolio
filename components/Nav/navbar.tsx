@@ -1,6 +1,8 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import TechLogoSlider from './TechLogoSlider'
+import styles from './navbar.module.css'
 
 const navLinks = [
   { label: 'Home', href: '#hero' },
@@ -47,13 +49,15 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'bg-[#080C14]/90 backdrop-blur-md border-b border-slate-800/80'
-          : 'bg-transparent'
-      }`}
+      className={`${styles.header} fixed top-0 left-0 right-0 z-50 pointer-events-none`}
     >
-      <nav className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      {/* Slanted background + edge line */}
+      <div className={styles.decor} aria-hidden="true">
+        <div className={`${styles.bg} ${scrolled ? styles.bgVisible : ''}`} />
+        <div className={styles.edge} />
+      </div>
+
+      <nav className="relative pointer-events-auto max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
         {/* Logo */}
         <a
           href="#hero"
@@ -80,70 +84,75 @@ export default function Navbar() {
           ))}
         </ul>
 
-        {/* CTA buttons — desktop */}
-        <div className="hidden md:flex items-center gap-3">
-          <a
-            href="/assets/MyC.v.pdf"
-            download
-            className="inline-flex items-center gap-2 border border-slate-700 text-slate-300 text-sm font-medium px-4 py-1.5 rounded-full hover:border-cyan-400 hover:text-cyan-400 transition-colors duration-200"
+        <div className="flex items-center gap-3">
+          {/* Rotating tech logos */}
+          <TechLogoSlider />
+
+          {/* CTA buttons — desktop */}
+          <div className="hidden md:flex items-center gap-3">
+            <a
+              href="/assets/MyC.v.pdf"
+              download
+              className="inline-flex items-center gap-2 border border-slate-700 text-slate-300 text-sm font-medium px-4 py-1.5 rounded-full hover:border-cyan-400 hover:text-cyan-400 transition-colors duration-200"
+            >
+              <svg
+                className="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"
+                />
+              </svg>
+              My C.V
+            </a>
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 border border-slate-700 text-slate-300 text-sm font-medium px-4 py-1.5 rounded-full hover:border-cyan-400 hover:text-cyan-400 transition-colors duration-200"
+            >
+              Hire Me
+            </a>
+          </div>
+
+          {/* Mobile hamburger */}
+          <button
+            className="md:hidden text-slate-400 hover:text-white transition-colors p-1"
+            onClick={() => setMenuOpen((o) => !o)}
+            aria-label="Toggle navigation menu"
           >
             <svg
-              className="w-4 h-4"
+              className="w-6 h-6"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"
-              />
+              {menuOpen ? (
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              ) : (
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
+              )}
             </svg>
-            My C.V
-          </a>
-          <a
-            href="#contact"
-            className="inline-flex items-center gap-2 border border-slate-700 text-slate-300 text-sm font-medium px-4 py-1.5 rounded-full hover:border-cyan-400 hover:text-cyan-400 transition-colors duration-200"
-          >
-            Hire Me
-          </a>
+          </button>
         </div>
-
-        {/* Mobile hamburger */}
-        <button
-          className="md:hidden text-slate-400 hover:text-white transition-colors p-1"
-          onClick={() => setMenuOpen((o) => !o)}
-          aria-label="Toggle navigation menu"
-        >
-          <svg
-            className="w-6 h-6"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            {menuOpen ? (
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M6 18L18 6M6 6l12 12"
-              />
-            ) : (
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M4 6h16M4 12h16M4 18h16"
-              />
-            )}
-          </svg>
-        </button>
       </nav>
 
       {/* Mobile dropdown */}
       {menuOpen && (
-        <div className="md:hidden bg-[#080C14]/95 backdrop-blur-md border-b border-slate-800">
+        <div className="relative pointer-events-auto md:hidden bg-[#080C14]/95 backdrop-blur-md border-b border-slate-800">
           <ul className="flex flex-col px-6 py-5 gap-5">
             {navLinks.map(({ label, href }) => (
               <li key={href}>

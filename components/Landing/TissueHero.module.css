@@ -1,0 +1,120 @@
+/* The site is always dark (#080C14), so the dark palette is the only one */
+.stage {
+  --th-line: #0a1020;
+  --th-box: #2f5e80;
+  --th-box-top: #3f7499;
+  --th-box-wave: #4a82aa;
+  --th-slot: #13203a;
+  --th-tissue: #ffffff;
+  --th-tissue-shade: #d3dde8;
+  --th-skin: #f2c14e;
+  --th-sleeve: #2a3a5c;
+  --th-cuff: #ffffff;
+  --th-shadow: rgba(34, 211, 238, 0.1);
+  --th-display: var(--font-geist-sans, "Segoe UI", system-ui, sans-serif);
+
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  justify-self: center;
+  margin-inline: auto;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+}
+
+.hand,
+.sheet {
+  transform-box: view-box;
+  transform-origin: 200px 250px;
+}
+
+.finger {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  transform: rotate(20deg);
+}
+.finger + .finger {
+  transform: rotate(-24deg);
+}
+
+.shadow { fill: var(--th-shadow); }
+.boxTop { fill: var(--th-box-top); stroke: var(--th-line); }
+.slot { fill: var(--th-slot); }
+.boxFront { fill: var(--th-box); }
+.outline { stroke: var(--th-line); }
+.wave { fill: none; stroke: var(--th-box-wave); stroke-width: 6; stroke-linecap: round; }
+
+.tissue { fill: var(--th-tissue); stroke: var(--th-line); }
+.tissueShade { fill: var(--th-tissue-shade); }
+.fold { fill: none; stroke: var(--th-tissue-shade); stroke-width: 3; stroke-linecap: round; }
+
+.skin { fill: var(--th-skin); stroke: var(--th-line); }
+.sleeve { fill: var(--th-sleeve); stroke: var(--th-line); }
+.cuff { fill: var(--th-cuff); stroke: var(--th-line); }
+
+.skillText {
+  font-family: var(--th-display);
+  font-weight: 700;
+  fill: #1b2740;
+}
+.boxLabel {
+  font-family: var(--th-display);
+  font-weight: 800;
+  font-size: 34px;
+  letter-spacing: -0.5px;
+  fill: #ffffff;
+}
+.boxSub {
+  font-size: 13px;
+  fill: #dce7f1;
+}
+
+/* Matches the hero's outline button (slate-700 border, cyan-400 on hover) */
+.control {
+  display: block;
+  margin: 0.5rem auto 0;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: #64748b;
+  background: transparent;
+  border: 1px solid #334155;
+  border-radius: 999px;
+  padding: 0.5rem 0.9rem;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+.control:hover {
+  color: #22d3ee;
+  border-color: #22d3ee;
+}
+.control:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 3px;
+}
+
+.ticker {
+  position: absolute;
+  width: 0;
+  height: 0;
+  visibility: hidden;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
