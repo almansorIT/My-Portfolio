@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="HIS-App">
+  <!-- HIS-App logo: a gloved hand, palm up, holding a medical cross. Master artwork: the favicon,
+       app icon and installer images are rendered from this file by Deploy/Installer/branding/Build-HisBranding.ps1. -->
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F4F9FD"/>
+      <stop offset="1" stop-color="#D6E8F4"/>
+    </linearGradient>
+    <linearGradient id="glove" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7CC6F2"/>
+      <stop offset="0.55" stop-color="#3F9EE0"/>
+      <stop offset="1" stop-color="#2472B8"/>
+    </linearGradient>
+    <linearGradient id="cuff" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6AB8EC"/>
+      <stop offset="1" stop-color="#2A7BC0"/>
+    </linearGradient>
+    <linearGradient id="cross" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#14A08F"/>
+      <stop offset="1" stop-color="#00695C"/>
+    </linearGradient>
+    <clipPath id="tileClip">
+      <rect width="512" height="512" rx="112"/>
+    </clipPath>
+  </defs>
+
+  <rect width="512" height="512" rx="112" fill="url(#tile)"/>
+
+  <g clip-path="url(#tileClip)">
+   <g transform="translate(0 24)">
+    <!-- Hand: fingers to the left, thumb up, wrist leaving the tile on the right. -->
+    <path fill="url(#glove)" d="
+      M 520 270
+      L 396 262
+      C 372 260 352 248 340 230
+      C 330 208 318 176 306 152
+      C 298 136 278 136 276 154
+      C 274 176 288 204 290 228
+      C 292 248 280 262 262 266
+      C 232 272 202 270 176 262
+      C 150 254 122 244 98 236
+      C 72 228 54 244 64 262
+      C 72 276 92 284 112 290
+      C 152 302 190 320 230 338
+      C 272 356 330 374 396 376
+      L 520 384 Z"/>
+    <!-- Finger separations and the thumb crease. -->
+    <g fill="none" stroke="#1E5F9E" stroke-opacity="0.45" stroke-width="7" stroke-linecap="round">
+      <path d="M 84 264 C 120 276 160 290 206 300"/>
+      <path d="M 104 282 C 140 296 176 312 214 324"/>
+      <path d="M 268 270 C 290 262 306 246 312 226"/>
+    </g>
+    <!-- Glove cuff, slightly rolled. -->
+    <path fill="url(#cuff)" d="M 400 256 L 520 262 L 520 392 L 400 384 C 390 340 390 300 400 256 Z"/>
+    <g fill="none" stroke="#1E5F9E" stroke-opacity="0.35" stroke-width="5" stroke-linecap="round">
+      <path d="M 426 270 C 420 300 420 340 426 372"/>
+      <path d="M 456 272 C 450 302 450 342 456 376"/>
+      <path d="M 486 274 C 480 304 480 344 486 380"/>
+    </g>
+    <path fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="6" stroke-linecap="round"
+          d="M 120 250 C 160 262 210 272 250 268"/>
+   </g>
+  </g>
+
+  <!-- Medical cross held above the palm. -->
+  <path fill="url(#cross)" transform="translate(14 4)" d="
+    M 150 96 h 44 a 10 10 0 0 1 10 10 v 40 h 40 a 10 10 0 0 1 10 10 v 44 a 10 10 0 0 1 -10 10 h -40 v 40
+    a 10 10 0 0 1 -10 10 h -44 a 10 10 0 0 1 -10 -10 v -40 h -40 a 10 10 0 0 1 -10 -10 v -44
+    a 10 10 0 0 1 10 -10 h 40 v -40 a 10 10 0 0 1 10 -10 Z"/>
+</svg>
