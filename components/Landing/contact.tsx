@@ -63,16 +63,48 @@ const socialLinks = [
   },
 ]
 
+const CONTACT_EMAIL = 'almansoor.it@outlook.com'
+
 interface FormState {
   name: string
   email: string
   message: string
 }
 
+function buildMailLinks(form: FormState) {
+  const subject = `Portfolio contact from ${form.name.trim()}`
+  const signature = [form.name.trim(), form.email.trim()].filter(Boolean).join('\n')
+  const body = `${form.message.trim()}\n\n— ${signature}`
+
+  const to = encodeURIComponent(CONTACT_EMAIL)
+  const su = encodeURIComponent(subject)
+  const bd = encodeURIComponent(body)
+  // mailto bodies should use CRLF line breaks for best client compatibility
+  const bdCrlf = encodeURIComponent(body.replace(/\r?\n/g, '\r\n'))
+
+  return [
+    {
+      label: 'Gmail',
+      href: `https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${su}&body=${bd}`,
+      external: true,
+    },
+    {
+      label: 'Outlook',
+      href: `https://outlook.live.com/mail/0/deeplink/compose?to=${to}&subject=${su}&body=${bd}`,
+      external: true,
+    },
+    {
+      label: 'Default mail app',
+      href: `mailto:${CONTACT_EMAIL}?subject=${su}&body=${bdCrlf}`,
+      external: false,
+    },
+  ]
+}
+
 export default function Contact() {
   const { ref, inView } = useInView()
   const [form, setForm] = useState<FormState>({ name: '', email: '', message: '' })
-  const [submitted, setSubmitted] = useState(false)
+  const [choosing, setChoosing] = useState(false)
 
   function handleChange(
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
@@ -82,9 +114,10 @@ export default function Contact() {
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    // TODO: integrate with Resend / Formspree / your API route
-    setSubmitted(true)
+    setChoosing(true)
   }
+
+  const mailLinks = buildMailLinks(form)
 
   const inputClass =
     'w-full bg-slate-900 border border-slate-800 text-white placeholder-slate-600 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-cyan-400 transition-colors duration-200'
@@ -171,8 +204,8 @@ export default function Contact() {
             className={`${inView ? 'animate-fade-in-up' : 'opacity-0'}`}
             style={{ animationDelay: '0.22s' }}
           >
-            {submitted ? (
-              /* Success state */
+            {choosing ? (
+              /* Pick a mail service */
               <div className="flex flex-col items-center justify-center min-h-64 text-center gap-4">
                 <div className="w-16 h-16 rounded-full bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center">
                   <svg
@@ -184,20 +217,41 @@ export default function Contact() {
                     <path
                       strokeLinecap="round"
                       strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M5 13l4 4L19 7"
+                      strokeWidth={1.5}
+                      d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
                     />
                   </svg>
                 </div>
                 <h3 className="text-white text-xl font-semibold">
-                  Message sent!
+                  Send with your mail service
                 </h3>
                 <p className="text-slate-400 text-sm">
-                  Thanks for reaching out. I&apos;ll get back to you soon.
+                  Your message is ready. Pick where to open it, then just hit
+                  send.
                 </p>
+                <div className="w-full grid sm:grid-cols-3 gap-3 mt-2">
+                  {mailLinks.map((link) => (
+                    <a
+                      key={link.label}
+                      href={link.href}
+                      target={link.external ? '_blank' : undefined}
+                      rel={link.external ? 'noopener noreferrer' : undefined}
+                      className="bg-slate-900 border border-slate-800 text-white text-sm font-medium py-3 px-4 rounded-xl hover:border-cyan-400 hover:text-cyan-400 transition-colors duration-200"
+                    >
+                      {link.label}
+                    </a>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setChoosing(false)}
+                  className="text-slate-500 hover:text-cyan-400 text-sm font-mono transition-colors duration-200"
+                >
+                  ← Edit message
+                </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+              <form onSubmit={handleSubmit} className="space-y-5">
                 {/* Name */}
                 <div>
                   <label
